@@ -1,0 +1,20 @@
+cask "pureviewer" do
+  arch arm: "arm64", intel: "x86_64"
+
+  version "@VERSION@"
+  sha256 arm:   "@ARM@",
+         intel: "@INTEL@"
+
+  url "https://github.com/4ndrs/pureviewer/releases/download/v#{version}/PureViewer-#{version}-#{arch}.dmg"
+  name "PureViewer"
+  desc "Desktop image viewer"
+  homepage "https://github.com/4ndrs/pureviewer"
+
+  preflight_steps do
+    run "/bin/test", args: ["!", "-d", "#{HOMEBREW_CELLAR}/pureviewer"]
+  end
+
+  app "PureViewer.app"
+  binary "#{appdir}/PureViewer.app/Contents/MacOS/pureviewer"
+  binary "#{appdir}/PureViewer.app/Contents/MacOS/pureviewer", target: "pview"
+end
