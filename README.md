@@ -1,6 +1,6 @@
 # 4ndrs/apps
 
-Local preparation for a shared macOS [Homebrew tap](https://docs.brew.sh/Taps). No packages have been published. PureViewer distribution awaits an authorized release and Gatekeeper validation.
+Shared macOS [Homebrew tap](https://docs.brew.sh/Taps) for apps by 4ndrs. No packages have been published. PureViewer distribution awaits an authorized release and Gatekeeper validation.
 
 ## PureViewer after publication
 
