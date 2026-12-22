@@ -1,0 +1,21 @@
+cask "anitrack" do
+  arch arm: "arm64", intel: "x86_64"
+
+  version "@VERSION@"
+  sha256 arm:   "@ARM@",
+         intel: "@INTEL@"
+
+  url "https://github.com/4ndrs/anitrack/releases/download/v#{version}/AniTrack-#{version}-#{arch}.dmg"
+  name "AniTrack"
+  desc "Desktop anime tracker for AniList"
+  homepage "https://github.com/4ndrs/anitrack"
+
+  depends_on :macos
+
+  app "AniTrack.app"
+  binary "#{appdir}/AniTrack.app/Contents/MacOS/anitrack"
+
+  preflight_steps do
+    run "/bin/test", args: ["!", "-d", "{{HOMEBREW_CELLAR}}/anitrack"]
+  end
+end
