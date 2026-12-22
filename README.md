@@ -1,10 +1,12 @@
 # 4ndrs/apps
 
-Shared macOS [Homebrew tap](https://docs.brew.sh/Taps) for apps by 4ndrs. No packages have been published. PureViewer distribution awaits an authorized release and Gatekeeper validation.
+Shared macOS [Homebrew tap](https://docs.brew.sh/Taps) for apps by 4ndrs.
 
-## PureViewer after publication
+## PureViewer 0.1.0
 
-Review the tap and its updates before trusting packages. Use the fully qualified name with an explicit type, since both definitions use the same name. Choose one.
+The [release](https://github.com/4ndrs/pureviewer/releases/tag/v0.1.0) app is ad hoc signed and lacks Developer ID signing and notarization. Gatekeeper may block first launch. Keep quarantine enabled and stop if macOS blocks the app. Distribution validation is still pending.
+
+Review the tap and its updates before installing. Homebrew [implicitly trusts the named package](https://docs.brew.sh/Tap-Trust) when you install by fully qualified name. Both definitions share a name and commands, so choose one and specify its type.
 
 - For Finder and Applications integration, use `brew install --cask 4ndrs/apps/pureviewer`. Homebrew selects the native Apple Silicon or Intel DMG and links both commands to the app executable. Leave binary linking enabled.
 - For a local build without an Applications bundle, use `brew install --formula --build-from-source 4ndrs/apps/pureviewer`. This requires the macOS build tools. Homebrew supplies Rust and Cargo uses the release lockfile. No bottle is required.
