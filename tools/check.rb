@@ -1,28 +1,36 @@
 require "digest"
-require "fileutils"
 require "pathname"
 require "tmpdir"
 
-Dir.mktmpdir do |tmp|
-  assets = Pathname(tmp)/"assets"
-  assets.mkdir
-  names = %w[PureViewer-0.1.0-arm64.dmg PureViewer-0.1.0-x86_64.dmg PureViewer-0.1.0-source.tar.gz LICENSE THIRD-PARTY-NOTICES.txt]
-  sums = names.map do |name|
-    (assets/name).write("synthetic #{name}")
-    "#{Digest::SHA256.file(assets/name)}  #{name}\n"
+def check(token, version, files, options = [])
+  Dir.mktmpdir do |tmp|
+    assets = Pathname(tmp)/"assets"
+    assets.mkdir
+    names = files + %w[LICENSE THIRD-PARTY-NOTICES.txt]
+    sums = names.map do |name|
+      (assets/name).write("synthetic #{name}")
+      "#{Digest::SHA256.file(assets/name)}  #{name}\n"
+    end
+    (assets/"SHA256SUMS").write(sums.join)
+    output = Pathname(tmp)/"generated"
+    command = [RbConfig.ruby, "#{__dir__}/generate.rb", *options, version, assets.to_s, output.to_s]
+    system(*command, exception: true)
+    cask = output/"Casks/#{token}.rb"
+    formula = output/"Formula/#{token}.rb"
+    [cask, formula].each { |file| system(RbConfig.ruby, "-c", file.to_s, exception: true) }
+    source = names.find { |name| name.end_with?("-source.tar.gz") }
+    raise "wrong source digest" unless formula.read.include?(Digest::SHA256.file(assets/source).hexdigest)
+    raise "wrong source URL" unless formula.read.include?("4ndrs/#{token}/releases/download/v#{version}/#{source}")
+    names.each do |name|
+      original = (assets/name).read
+      (assets/name).write("damaged")
+      command[-1] = "#{tmp}/rejected"
+      raise "accepted damaged #{name}" if system(*command, err: File::NULL) || File.exist?(command.last)
+      (assets/name).write(original)
+    end
+    system(RbConfig.ruby, "#{__dir__}/definitions.rb", output.to_s, token, version, exception: true)
   end
-  (assets/"SHA256SUMS").write(sums.join)
-  output = Pathname(tmp)/"generated"
-  command = [RbConfig.ruby, "#{__dir__}/generate.rb", "0.1.0", assets.to_s, output.to_s]
-  system(*command, exception: true)
-  cask = output/"Casks/pureviewer.rb"
-  formula = output/"Formula/pureviewer.rb"
-  [cask, formula].each { |file| system(RbConfig.ruby, "-c", file.to_s, exception: true) }
-  [cask, cask, formula].each_with_index do |file, index|
-    raise "wrong digest" unless file.read.include?(sums[index].split.first)
-  end
-  system(RbConfig.ruby, "#{__dir__}/definitions.rb", output.to_s, exception: true)
-  (assets/names.first).write("damaged")
-  command[-1] = "#{tmp}/rejected"
-  raise "accepted damaged asset" if system(*command) || File.exist?(command.last)
 end
+
+check("pureviewer", "0.1.0", %w[PureViewer-0.1.0-arm64.dmg PureViewer-0.1.0-x86_64.dmg PureViewer-0.1.0-source.tar.gz])
+check("anitrack", "0.2.2", %w[AniTrack-0.2.2-arm64.dmg AniTrack-0.2.2-source.tar.gz AniTrack-0.2.2-x86_64.AppImage AniTrack-0.2.2-x86_64.dmg], ["--anitrack"])

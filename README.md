@@ -2,6 +2,39 @@
 
 Shared macOS [Homebrew tap](https://docs.brew.sh/Taps) for apps by 4ndrs.
 
+## AniTrack 0.2.2
+
+For the [released app](https://github.com/4ndrs/anitrack/releases/tag/v0.2.2)
+in Applications, review the tap and install the cask. Homebrew selects the
+Apple silicon or Intel DMG and links the `anitrack` command.
+
+```sh
+brew install --cask 4ndrs/apps/anitrack
+```
+
+Already installed manually? Quit AniTrack and back up your library.
+For an identical app, use `brew install --cask --adopt 4ndrs/apps/anitrack`
+instead. If it differs, preserve the old app outside Applications before
+installing. Resolve any existing `anitrack` command first. Keep quarantine
+enabled. The app is ad hoc signed and lacks Developer ID signing and
+notarization. Gatekeeper rejected the quarantined 0.2.2 app during the
+Apple silicon assessment. Stop if macOS blocks launch.
+
+For a command-line installation of the desktop app without an Applications
+bundle, use `brew install --formula --build-from-source 4ndrs/apps/anitrack`.
+This requires macOS build tools. Homebrew supplies Rust and Cargo uses the
+locked dependencies included in the release archive.
+
+Run `brew update` and review tap changes. Once a newer release is in the
+tap, quit AniTrack and run the matching command.
+
+- Cask — `brew upgrade --cask 4ndrs/apps/anitrack`
+- Formula — `brew upgrade --formula --build-from-source 4ndrs/apps/anitrack`
+
+Both packages own `anitrack`. Before switching, uninstall the current type
+with `brew uninstall --cask 4ndrs/apps/anitrack` or
+`brew uninstall --formula 4ndrs/apps/anitrack`. Avoid force, overwrite and zap.
+
 ## PureViewer 0.1.0
 
 The [release](https://github.com/4ndrs/pureviewer/releases/tag/v0.1.0) app is ad hoc signed and lacks Developer ID signing and notarization. Gatekeeper may block first launch. Keep quarantine enabled and stop if macOS blocks the app. Distribution validation is still pending.
@@ -20,6 +53,24 @@ To switch or remove, quit and run either `brew uninstall --cask 4ndrs/apps/purev
 ## Maintainer checks
 
 Run `ruby tools/check.rb` with Ruby 3.1 or later. Synthetic inputs exercise the [release layout](https://github.com/4ndrs/pureviewer/issues/117), digest rejection, Ruby syntax, architecture selection, link declarations and switching using a minimal Ruby fixture. No Homebrew installation is performed.
+
+### AniTrack
+
+Verify the signed tag, successful release workflow and asset digests.
+Download all seven release assets including the AppImage into a clean
+directory. The AppImage is included in checksum verification only.
+Run `ruby tools/generate.rb --anitrack 0.2.2 /path/to/assets /path/to/new-output`
+with the new version. Review and copy only `Casks/anitrack.rb` and
+`Formula/anitrack.rb` together in an update PR. Never reuse a version.
+
+Run the fixture suite, Homebrew loaders, audit and style. On each Mac
+architecture, check adoption, install, upgrade, conflicts and removal
+in isolation. Confirm the signature, version, architecture, bundle ID
+`dev.4ndrs.anitrack`, CLI link and Finder launch with quarantine enabled.
+Verify the library and settings survive an upgrade. Keep validation
+results in the corresponding tap PR.
+
+### PureViewer
 
 For each approved release, independently confirm its tag, checked commit and immutable published assets against the approved workflow output. Download the two DMGs, source tarball, LICENSE, THIRD-PARTY-NOTICES.txt and SHA256SUMS into a clean directory. Checksums alone cannot establish provenance. Run e.g. `ruby tools/generate.rb 0.1.0 /path/to/assets /path/to/new-output`. The output directory must be new. Review both generated files and manually copy only Casks/pureviewer.rb and Formula/pureviewer.rb into the corresponding tap directories in one update PR. Reject reused versions. Keep other packages intact.
 
