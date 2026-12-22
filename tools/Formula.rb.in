@@ -2,7 +2,6 @@ class Pureviewer < Formula
   desc "Desktop image viewer"
   homepage "https://github.com/4ndrs/pureviewer"
   url "https://github.com/4ndrs/pureviewer/releases/download/v@VERSION@/PureViewer-@VERSION@-source.tar.gz"
-  version "@VERSION@"
   sha256 "@SOURCE@"
   license "GPL-3.0-or-later"
 

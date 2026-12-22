@@ -10,11 +10,13 @@ cask "pureviewer" do
   desc "Desktop image viewer"
   homepage "https://github.com/4ndrs/pureviewer"
 
-  preflight_steps do
-    run "/bin/test", args: ["!", "-d", "#{HOMEBREW_CELLAR}/pureviewer"]
-  end
+  depends_on :macos
 
   app "PureViewer.app"
   binary "#{appdir}/PureViewer.app/Contents/MacOS/pureviewer"
   binary "#{appdir}/PureViewer.app/Contents/MacOS/pureviewer", target: "pview"
+
+  preflight_steps do
+    run "/bin/test", args: ["!", "-d", "{{HOMEBREW_CELLAR}}/pureviewer"]
+  end
 end

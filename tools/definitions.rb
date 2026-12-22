@@ -11,7 +11,6 @@ class Formula
   def self.desc(*) = nil
   def self.homepage(*) = nil
   def self.url(*) = nil
-  def self.version(*) = nil
   def self.sha256(*) = nil
   def self.license(*) = nil
   def self.depends_on(*) = nil
@@ -49,12 +48,14 @@ class CaskFixture
   def name(*) = nil
   def homepage(*) = nil
   def desc(*) = nil
+  def depends_on(value) = @platform = value
   def appdir = HOMEBREW_PREFIX/"Applications"
   def app(value) = @app = value
   def preflight_steps(&block) = @check = block
 
   def run(command, args:)
     raise unless command == "/bin/test"
+    args = args.map { |arg| arg.gsub("{{HOMEBREW_CELLAR}}", HOMEBREW_CELLAR.to_s) }
     raise "Uninstall the PureViewer formula" unless system(command, *args)
   end
   def binary(path, target: File.basename(path)) = @links[target] = path
@@ -67,6 +68,7 @@ class CaskFixture
   end
 
   def install
+    raise unless @platform == :macos
     @check.call
     raise unless @app == "PureViewer.app" && @links.keys.sort == %w[pureviewer pview]
     raise unless @links.values.uniq == [(appdir/"PureViewer.app/Contents/MacOS/pureviewer").to_s]
