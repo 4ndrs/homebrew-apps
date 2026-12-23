@@ -35,14 +35,14 @@ Both packages own `anitrack`. Before switching, uninstall the current type
 with `brew uninstall --cask 4ndrs/apps/anitrack` or
 `brew uninstall --formula 4ndrs/apps/anitrack`. Avoid force, overwrite and zap.
 
-## PureViewer 0.1.0
+## PureViewer 0.2.0
 
-The [release](https://github.com/4ndrs/pureviewer/releases/tag/v0.1.0) app is ad hoc signed and lacks Developer ID signing and notarization. Gatekeeper may block first launch. Keep quarantine enabled and stop if macOS blocks the app. Distribution validation is still pending.
+The [release](https://github.com/4ndrs/pureviewer/releases/tag/v0.2.0) app is ad hoc signed and lacks Developer ID signing and notarization. Gatekeeper rejected the 0.2.0 app during the Apple silicon assessment. Keep quarantine enabled and stop if macOS blocks the app. Distribution validation is still pending.
 
 Review the tap and its updates before installing. Homebrew [implicitly trusts the named package](https://docs.brew.sh/Tap-Trust) when you install by fully qualified name. Both definitions share a name and commands, so choose one and specify its type.
 
 - For Finder and Applications integration, use `brew install --cask 4ndrs/apps/pureviewer`. Homebrew selects the native Apple Silicon or Intel DMG and links both commands to the app executable. Leave binary linking enabled.
-- For a local build without an Applications bundle, use `brew install --formula --build-from-source 4ndrs/apps/pureviewer`. This requires the macOS build tools. Homebrew supplies Rust and Cargo uses the release lockfile. No bottle is required.
+- For a local build without an Applications bundle, use `brew install --formula --build-from-source 4ndrs/apps/pureviewer`. This requires the macOS build tools. Homebrew supplies Rust (1.95 or later required) and Cargo uses the release lockfile. No bottle is required.
 
 Run `brew update`, review the changes, then use `brew upgrade --cask 4ndrs/apps/pureviewer` or `brew upgrade --formula --build-from-source 4ndrs/apps/pureviewer`. Check `test "$(command -v pview)" -ef "$(command -v pureviewer)"` and launch each command with an image path containing spaces.
 
@@ -72,6 +72,6 @@ results in the corresponding tap PR.
 
 ### PureViewer
 
-For each approved release, independently confirm its tag, checked commit and immutable published assets against the approved workflow output. Download the two DMGs, source tarball, LICENSE, THIRD-PARTY-NOTICES.txt and SHA256SUMS into a clean directory. Checksums alone cannot establish provenance. Run e.g. `ruby tools/generate.rb 0.1.0 /path/to/assets /path/to/new-output`. The output directory must be new. Review both generated files and manually copy only Casks/pureviewer.rb and Formula/pureviewer.rb into the corresponding tap directories in one update PR. Reject reused versions. Keep other packages intact.
+For each approved release, independently confirm its tag, checked commit and immutable published assets against the approved workflow output. Download the two DMGs, source tarball, LICENSE, THIRD-PARTY-NOTICES.txt and SHA256SUMS into a clean directory. Checksums alone cannot establish provenance. Run e.g. `ruby tools/generate.rb 0.2.0 /path/to/assets /path/to/new-output`. The output directory must be new. Review both generated files and manually copy only Casks/pureviewer.rb and Formula/pureviewer.rb into the corresponding tap directories in one update PR. Reject reused versions. Keep other packages intact.
 
 Before distribution validate the actual Homebrew loaders, audit and style in an isolated test installation. On native Intel and Apple Silicon, test both fresh installs, both conflict directions, switching, adoption and different-version migration. Confirm the app ID dev.4ndrs.pureviewer, version, architecture and signature. Keep quarantine enabled. Ad hoc signing provides no Developer ID or notarization. Record Gatekeeper assessment and Finder first launch separately. A blocked launch fails distribution validation. Test a second authorized release, repeat update and upgrade, verify preserved preferences, then uninstall and check unrelated packages remain intact. Record results and pending checks in [PureViewer #12](https://github.com/4ndrs/pureviewer/issues/12).
