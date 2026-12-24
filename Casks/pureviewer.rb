@@ -1,9 +1,9 @@
 cask "pureviewer" do
   arch arm: "arm64", intel: "x86_64"
 
-  version "0.4.0"
-  sha256 arm:   "c079f74db646c409f7091c693d45742d2372bd8bfbbd7ea17090528fa0394afa",
-         intel: "fef191bc1905fda853f79bb9cb033468312ccaf9ec2d88906c7dfd1762465f89"
+  version "0.5.0"
+  sha256 arm:   "e3ae2bf420b14fee1ebc4237f60c9359ca187d514a395ccf1f8325d942f0b0b8",
+         intel: "34e360d1e0d14ff631b8236f8aad599b5a54a167c7e8d90a72a9cc2f1738f1d3"
 
   url "https://github.com/4ndrs/pureviewer/releases/download/v#{version}/PureViewer-#{version}-#{arch}.dmg"
   name "PureViewer"
