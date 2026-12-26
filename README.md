@@ -35,6 +35,42 @@ Both packages own `anitrack`. Before switching, uninstall the current type
 with `brew uninstall --cask 4ndrs/apps/anitrack` or
 `brew uninstall --formula 4ndrs/apps/anitrack`. Avoid force, overwrite and zap.
 
+## PureStitch 0.1.0
+
+Install the [testing release](https://github.com/4ndrs/purestitch/releases/tag/v0.1.0)
+as a command-line tool. Homebrew supplies Rust at build time and FFmpeg at
+runtime. The archive includes the locked Cargo dependencies.
+
+```sh
+brew install --formula --build-from-source 4ndrs/apps/purestitch
+pstitch --version
+pstitch episode.mkv 12:33.500 12:37.200
+```
+
+Replace the example with your local video and the times around one pan.
+Version 0.1.0 writes a PNG beside the video and protects existing files.
+
+### Optional mpv helper
+
+Install [PureMPV](https://github.com/4ndrs/PureMPV#installation) in an mpv
+build with JavaScript support. Link the helper as your normal user. If you
+already have a copy, move it aside or keep it and skip this step.
+
+```sh
+mkdir -p ~/.config/mpv/scripts
+ln -s "$(brew --prefix purestitch)/share/purestitch/pstitch-helper.js" ~/.config/mpv/scripts/pstitch-helper.js
+```
+
+Restart mpv with PureMode on. Mark the start and end with **Ctrl+E**,
+optionally crop with **C**, then press **Ctrl+J**. If mpv cannot find
+`pstitch`, set `executable` in `~/.config/mpv/script-opts/pstitch-helper.conf`
+to the absolute path printed by `command -v pstitch`. Make sure mpv can
+also find `ffmpeg` on its PATH.
+
+Use `brew upgrade --formula --build-from-source 4ndrs/apps/purestitch`
+to upgrade or `brew uninstall --formula 4ndrs/apps/purestitch` to remove.
+Remove your helper symlink if you uninstall.
+
 ## PureViewer 0.19.0
 
 The [release](https://github.com/4ndrs/pureviewer/releases/tag/v0.19.0) app is ad hoc signed and lacks Developer ID signing and notarization. Gatekeeper rejected the 0.19.0 app during the Apple silicon assessment. Keep quarantine enabled and stop if macOS blocks the app. Distribution validation is still pending.
@@ -69,6 +105,15 @@ in isolation. Confirm the signature, version, architecture, bundle ID
 `dev.4ndrs.anitrack`, CLI link and Finder launch with quarantine enabled.
 Verify the library and settings survive an upgrade. Keep validation
 results in the corresponding tap PR.
+
+### PureStitch
+
+Verify the upstream signed tag and published SHA256SUMS. Check the source
+and helper against the reviewed tree and pin the source digest in
+`Formula/purestitch.rb`. Run `ruby tools/check.rb`, Homebrew style and audit,
+and an isolated offline source build. Check `brew test 4ndrs/apps/purestitch`,
+compare the installed helper to the standalone asset and stitch a synthetic
+pan. Check the user-created symlink across an upgrade.
 
 ### PureViewer
 
