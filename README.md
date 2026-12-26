@@ -35,9 +35,9 @@ Both packages own `anitrack`. Before switching, uninstall the current type
 with `brew uninstall --cask 4ndrs/apps/anitrack` or
 `brew uninstall --formula 4ndrs/apps/anitrack`. Avoid force, overwrite and zap.
 
-## PureStitch 0.1.0
+## PureStitch 0.2.0
 
-Install the [testing release](https://github.com/4ndrs/purestitch/releases/tag/v0.1.0)
+Install the [testing release](https://github.com/4ndrs/purestitch/releases/tag/v0.2.0)
 as a command-line tool. Homebrew supplies Rust at build time and FFmpeg at
 runtime. The archive includes the locked Cargo dependencies.
 
@@ -48,7 +48,10 @@ pstitch episode.mkv 12:33.500 12:37.200
 ```
 
 Replace the example with your local video and the times around one pan.
-Version 0.1.0 writes a PNG beside the video and protects existing files.
+The CLI and mpv helper save PNGs in `~/Pictures/PureStitch/` using Unix
+microsecond filenames. Existing files are protected. See the
+[save settings](https://github.com/4ndrs/purestitch/blob/v0.2.0/README.md#saving-stitches)
+to change the directory or use video names.
 
 ### Optional mpv helper
 
