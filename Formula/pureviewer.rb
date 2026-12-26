@@ -1,8 +1,8 @@
 class Pureviewer < Formula
   desc "Desktop image viewer"
   homepage "https://github.com/4ndrs/pureviewer"
-  url "https://github.com/4ndrs/pureviewer/releases/download/v0.11.1/PureViewer-0.11.1-source.tar.gz"
-  sha256 "8f2a84f6e8024e12f2ffeade2109704f84ac12b0bac879bac4874fe6d3c8cce5"
+  url "https://github.com/4ndrs/pureviewer/releases/download/v0.12.0/PureViewer-0.12.0-source.tar.gz"
+  sha256 "ae5cc71b8ea01e16cec793b5e404426654465a7a0e712aa95c81a188c31bc346"
   license "GPL-3.0-or-later"
 
   depends_on "rust" => :build
