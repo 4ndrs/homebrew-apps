@@ -34,3 +34,5 @@ end
 
 check("pureviewer", "0.1.0", %w[PureViewer-0.1.0-arm64.dmg PureViewer-0.1.0-x86_64.dmg PureViewer-0.1.0-source.tar.gz])
 check("anitrack", "0.2.2", %w[AniTrack-0.2.2-arm64.dmg AniTrack-0.2.2-source.tar.gz AniTrack-0.2.2-x86_64.AppImage AniTrack-0.2.2-x86_64.dmg], ["--anitrack"])
+
+system(RbConfig.ruby, "#{__dir__}/check_purestitch.rb", exception: true)
