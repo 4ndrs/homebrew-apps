@@ -1,8 +1,8 @@
 class Anitrack < Formula
   desc "Desktop anime tracker for AniList"
   homepage "https://github.com/4ndrs/anitrack"
-  url "https://github.com/4ndrs/anitrack/releases/download/v0.2.2/AniTrack-0.2.2-source.tar.gz"
-  sha256 "6002cfe41229c0f78d17b36d27f9735fce2fa77fd811dd463992c941bbf080f9"
+  url "https://github.com/4ndrs/anitrack/releases/download/v0.3.0/AniTrack-0.3.0-source.tar.gz"
+  sha256 "3a1ec4e61f8748c0fc99c7351bd39565f30b9017820f68398c95a86723a47ac6"
   license "GPL-3.0-or-later"
 
   depends_on "rust" => :build
