@@ -3,7 +3,7 @@ class Anitrack < Formula
   homepage "https://github.com/4ndrs/anitrack"
   url "https://github.com/4ndrs/anitrack/releases/download/v@VERSION@/AniTrack-@VERSION@-source.tar.gz"
   sha256 "@SOURCE@"
-  license "GPL-3.0-or-later"
+  license "GPL-3.0-only"
 
   depends_on "rust" => :build
   depends_on :macos
