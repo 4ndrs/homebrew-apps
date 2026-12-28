@@ -2,9 +2,9 @@
 
 Shared macOS [Homebrew tap](https://docs.brew.sh/Taps) for apps by 4ndrs.
 
-## AniTrack 0.4.0
+## AniTrack 0.5.0
 
-For the [released app](https://github.com/4ndrs/anitrack/releases/tag/v0.4.0)
+For the [released app](https://github.com/4ndrs/anitrack/releases/tag/v0.5.0)
 in Applications, review the tap and install the cask. Homebrew selects the
 Apple silicon or Intel DMG and links the `anitrack` command.
 
@@ -17,7 +17,7 @@ For an identical app, use `brew install --cask --adopt 4ndrs/apps/anitrack`
 instead. If it differs, preserve the old app outside Applications before
 installing. Resolve any existing `anitrack` command first. Keep quarantine
 enabled. The app is ad hoc signed and lacks Developer ID signing and
-notarization. Gatekeeper rejected the 0.4.0 app during the
+notarization. Gatekeeper rejected the 0.5.0 app during the
 Apple silicon assessment. Stop if macOS blocks launch.
 
 For a command-line installation of the desktop app without an Applications
@@ -26,7 +26,7 @@ This requires macOS build tools. Homebrew supplies Rust and Cargo uses the
 locked dependencies included in the release archive.
 
 Run `anitrack -v` or `anitrack --version` to confirm that either installation
-prints `AniTrack 0.4.0` without opening a window.
+prints `AniTrack 0.5.0` without opening a window.
 
 Run `brew update` and review tap changes. Once a newer release is in the
 tap, quit AniTrack and run the matching command.
@@ -101,7 +101,7 @@ Run `ruby tools/check.rb` with Ruby 3.1 or later. Synthetic inputs exercise the 
 Verify the signed tag, successful release workflow and asset digests.
 Download all seven release assets including the AppImage into a clean
 directory. The AppImage is included in checksum verification only.
-Run `ruby tools/generate.rb --anitrack 0.4.0 /path/to/assets /path/to/new-output`
+Run `ruby tools/generate.rb --anitrack 0.5.0 /path/to/assets /path/to/new-output`
 with the new version. Review and copy only `Casks/anitrack.rb` and
 `Formula/anitrack.rb` together in an update PR. Never reuse a version.
 
@@ -109,7 +109,7 @@ Run the fixture suite, Homebrew loaders, audit and style. On each Mac
 architecture, check adoption, install, upgrade, conflicts and removal
 in isolation. Confirm the signature, version, architecture, bundle ID
 `dev.4ndrs.anitrack`, CLI link and Finder launch with quarantine enabled.
-Check that both version flags print `AniTrack 0.4.0` for the native DMG
+Check that both version flags print `AniTrack 0.5.0` for the native DMG
 and the offline source build. Verify the library and settings survive an
 upgrade. Keep validation results in the corresponding tap PR.
 
