@@ -77,9 +77,9 @@ Use `brew upgrade --formula --build-from-source 4ndrs/apps/purestitch`
 to upgrade or `brew uninstall --formula 4ndrs/apps/purestitch` to remove.
 Remove your helper symlink if you uninstall.
 
-## PureViewer 0.24.0
+## PureViewer 0.25.0
 
-The [release](https://github.com/4ndrs/pureviewer/releases/tag/v0.24.0) app is ad hoc signed and lacks Developer ID signing and notarization. Gatekeeper rejected both 0.24.0 builds during assessment on Apple silicon. Keep quarantine enabled and stop if macOS blocks the app. Distribution validation is still pending.
+The [release](https://github.com/4ndrs/pureviewer/releases/tag/v0.25.0) app is ad hoc signed and lacks Developer ID signing and notarization. Gatekeeper rejected both 0.25.0 builds during assessment on Apple silicon. Keep quarantine enabled and stop if macOS blocks the app. Distribution validation is still pending.
 
 Review the tap and its updates before installing. Homebrew [implicitly trusts the named package](https://docs.brew.sh/Tap-Trust) when you install by fully qualified name. Both definitions share a name and commands, so choose one and specify its type.
 
@@ -124,6 +124,6 @@ pan. Check the user-created symlink across an upgrade.
 
 ### PureViewer
 
-For each approved release, independently confirm its tag, checked commit and immutable published assets against the approved workflow output. Download the two DMGs, source tarball, LICENSE, THIRD-PARTY-NOTICES.txt and SHA256SUMS into a clean directory. For owner-authorized PureViewer updates only, mutable GitHub assets are acceptable when all six downloads match the approved workflow output byte for byte and the package digests are pinned. Checksums alone cannot establish provenance. Run e.g. `ruby tools/generate.rb 0.24.0 /path/to/assets /path/to/new-output`. The output directory must be new. Review both generated files and manually copy only Casks/pureviewer.rb and Formula/pureviewer.rb into the corresponding tap directories in one update PR. Reject reused versions. Keep other packages intact.
+For each approved release, independently confirm its tag, checked commit and immutable published assets against the approved workflow output. Download the two DMGs, source tarball, LICENSE, THIRD-PARTY-NOTICES.txt and SHA256SUMS into a clean directory. For owner-authorized PureViewer updates only, mutable GitHub assets are acceptable when all six downloads match the approved workflow output byte for byte and the package digests are pinned. Checksums alone cannot establish provenance. Run e.g. `ruby tools/generate.rb 0.25.0 /path/to/assets /path/to/new-output`. The output directory must be new. Review both generated files and manually copy only Casks/pureviewer.rb and Formula/pureviewer.rb into the corresponding tap directories in one update PR. Reject reused versions. Keep other packages intact.
 
 Before distribution validate the actual Homebrew loaders, audit and style in an isolated test installation. On native Intel and Apple Silicon, test both fresh installs, both conflict directions, switching, adoption and different-version migration. Confirm the app ID dev.4ndrs.pureviewer, version, architecture and signature. Keep quarantine enabled. Ad hoc signing provides no Developer ID or notarization. Record Gatekeeper assessment and Finder first launch separately. A blocked launch fails distribution validation. Test a second authorized release, repeat update and upgrade, verify preserved preferences, then uninstall and check unrelated packages remain intact. Record results and pending checks in [PureViewer #12](https://github.com/4ndrs/pureviewer/issues/12).
