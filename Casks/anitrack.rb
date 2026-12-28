@@ -1,9 +1,9 @@
 cask "anitrack" do
   arch arm: "arm64", intel: "x86_64"
 
-  version "0.4.0"
-  sha256 arm:   "4dee2a16a6081de44f50edd48248068d0b3fb2223424755bf50c59d9f6f6a524",
-         intel: "74cb7c03928626764eda0159cdb504d045b91b3060668aa2ec00ad3eae52c4f5"
+  version "0.5.0"
+  sha256 arm:   "295a30093c045a641cd15e9dc5776c00e71ac379c6000f6164dfdd94e1cf0842",
+         intel: "2449235bbbf8b186d972e552a4675e14713d918cf0dfdb73121a47d13c2ccce0"
 
   url "https://github.com/4ndrs/anitrack/releases/download/v#{version}/AniTrack-#{version}-#{arch}.dmg"
   name "AniTrack"
